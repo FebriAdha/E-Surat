@@ -74,7 +74,7 @@
                         </div>
 
                         {{-- LINE CHART --}}
-                        <div class="relative h-[340px] w-[1250px] w-full overflow-hidden">
+                        <div class="relative h-[340px] w-[1280px] w-full overflow-hidden">
                             <canvas id="suratLineChart" class="w-full"></canvas>
                         </div>
 
