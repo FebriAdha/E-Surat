@@ -14,12 +14,13 @@ return new class extends Migration
         Schema::create('surat', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('template_id')->constrained()->restrictOnDelete();
-            $table->foreignId('jenis_surat_id')->constrained()->restrictOnDelete();
+            $table->foreignId('template_id')->constrained('template_surat')->restrictOnDelete();
+            $table->foreignId('jenis_surat_id')->constrained('jenis_surat')->restrictOnDelete();
             $table->foreignId('alur_id')->constrained('alur_verifikasi')->restrictOnDelete();
 
             $table->foreignId('pembuat_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('unit_asal_id')->constrained('units')->nullOnDelete();
+            $table->foreignId('unit_asal_id')->nullable()->constrained('units')->nullOnDelete();
+
             $table->foreignId('unit_tujuan_id')->nullable()->constrained('units')->nullOnDelete();
 
             // STATUS BEBAS (NO ENUM)

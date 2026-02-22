@@ -12,14 +12,13 @@ return new class extends Migration {
         Schema::create('surat_verifikasi', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('surat_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('surat_id')->constrained('surat')->cascadeOnDelete();
             $table->unsignedInteger('urutan');
 
             $table->foreignId('unit_id')->constrained('units')->restrictOnDelete();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('jabatan_id')
                 ->nullable()
-                ->after('surat_id')
                 ->constrained('jabatans') // 🔥 HARUS jabatans
                 ->nullOnDelete();
 

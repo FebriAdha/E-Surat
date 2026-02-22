@@ -10,8 +10,8 @@ class AlurVerifikasiSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('alur_verifikasi_steps')->truncate();
-        DB::table('alur_verifikasi')->truncate();
+        DB::table('alur_verifikasi_steps')->delete();
+        DB::table('alur_verifikasi')->delete();
 
         $now = Carbon::now();
 
